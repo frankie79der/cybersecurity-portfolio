@@ -5,6 +5,44 @@
 
 ---
 
+## Understanding the Linux Filesystem Hierarchy
+
+The Linux filesystem is organized into a hierarchical tree structure, starting from a single directory called the **root directory (`/`)**. All files, directories, devices, and mounted storage are accessible through this structure.
+
+Unlike Windows, which uses drive letters such as `C:\` and `D:\`, Linux integrates storage devices into a unified directory hierarchy. Each directory serves a specific purpose, helping users and administrators understand where different types of files are stored.
+
+### Main Linux Directories
+
+- **`/`** — The starting point of the entire filesystem.
+- **`/bin`** — Essential executable commands and utilities.
+- **`/sbin`** — System administration commands.
+- **`/boot`** — Kernel and bootloader files required to start Linux.
+- **`/etc`** — System and application configuration files.
+- **`/home`** — Personal directories, documents, and settings of regular users.
+- **`/root`** — The home directory of the root administrator.
+- **`/lib`** — Essential shared libraries and kernel modules.
+- **`/usr`** — Installed applications, executables, libraries, and shared resources.
+- **`/var`** — Variable data, including logs, caches, and application data.
+- **`/tmp`** — Temporary files created by users and applications.
+- **`/opt`** — Optional and third-party software.
+- **`/dev`** — Special files representing hardware and virtual devices.
+- **`/proc`** — Virtual filesystem containing process and kernel information.
+- **`/sys`** — Virtual filesystem exposing kernel and device information.
+- **`/mnt`** — Temporary mount points for filesystems.
+- **`/media`** — Mount points for removable storage devices.
+- **`/run`** — Runtime information generated since system startup.
+- **`/srv`** — Data associated with system services.
+
+It is important to distinguish between `/`, which represents the root of the entire filesystem, and `/root`, which is the personal home directory of the administrative user.
+
+### Cybersecurity and Red Team Perspective
+
+Understanding the filesystem hierarchy allows security professionals to navigate unfamiliar Linux systems, locate configuration files, identify installed software, examine running processes, analyze file permissions, and investigate potential security misconfigurations during authorized assessments.
+
+The following color-coded infographic illustrates the relationship between the root directory, its subdirectories, their respective functions, and practical Red Team use cases.
+
+![Linux Filesystem Cheatsheet](screenshots/Linux%20Filesystem%20Cheatsheet%20Infographic.png)
+
 ## 🎯 About This Repository
 
 This repository is designed for someone who is starting Linux **from absolute zero**.
