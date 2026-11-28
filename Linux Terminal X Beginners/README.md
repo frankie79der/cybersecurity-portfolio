@@ -43,6 +43,49 @@ The following color-coded infographic illustrates the relationship between the r
 
 ![Linux Filesystem Cheatsheet](screenshots/Linux%20Filesystem%20Cheatsheet%20Infographic.png)
 
+## Part 2 — Linux Filesystem Security: Critical Files and Directories
+
+Understanding the Linux filesystem hierarchy is only the first step. It is equally important to understand which files and directories contain sensitive information, control authentication, manage privileges, and influence system security.
+
+Certain locations are particularly critical because unauthorized access or modification could compromise the confidentiality, integrity, or availability of the operating system.
+
+### Critical Files and Directories
+
+| Path | Purpose | Security Relevance |
+|---|---|---|
+| `/etc/passwd` | User account information | User identification and account integrity |
+| `/etc/shadow` | Password hashes and password aging information | Credential protection |
+| `/etc/group` | Group membership information | Group-based access control |
+| `/etc/sudoers` | Administrative privilege rules | Privilege management |
+| `/etc/ssh/sshd_config` | SSH server configuration | Remote access security |
+| `/etc/crontab` | Scheduled system tasks | Automated task integrity |
+| `/etc/hosts` | Local hostname resolution | Network resolution integrity |
+| `/home` | User files and configurations | Personal and sensitive data |
+| `/root` | Administrator's home directory | Administrative data protection |
+| `~/.ssh/` | SSH keys and configurations | Remote authentication |
+| `/var/log` | System and application logs | Activity records and forensic evidence |
+| `/var/www` | Web application files | Application security |
+| `/var/lib` | Application state and databases | Sensitive application data |
+| `/boot` | Kernel and bootloader files | System startup integrity |
+| `/usr/bin` | Executable programs | Software integrity |
+| `/usr/lib` | Shared libraries | Application and system integrity |
+| `/opt` | Third-party applications and tools | Software configuration security |
+| `/tmp` | Temporary files | File handling and permission security |
+
+### Red Team Perspective
+
+For penetration testers and Red Team professionals, understanding these locations is essential when performing authorized Linux security assessments.
+
+These files and directories provide valuable context for understanding authentication mechanisms, privilege boundaries, remote access configurations, scheduled tasks, installed applications, file permissions, and potential security misconfigurations.
+
+However, not every critical file requires the same level of confidentiality. For example, `/etc/passwd` is normally publicly readable by local users, while `/etc/shadow` requires restricted access. Both must be protected against unauthorized modification.
+
+The following infographic expands upon Part 1 of the Linux Filesystem Cheatsheet by focusing specifically on security-critical files and directories, their purposes, and their relevance to Red Team operations.
+
+![Linux Filesystem Security Cheatsheet](screenshots/Linux%20Filesystem%20Security%20Cheatsheet.png)
+
+**Key Takeaway:** Understanding what each critical file controls, who can access it, and how its permissions are configured is fundamental to evaluating the security of a Linux system.
+
 ## 🎯 About This Repository
 
 This repository is designed for someone who is starting Linux **from absolute zero**.
