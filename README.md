@@ -32,7 +32,7 @@ This portfolio documents my technical work through reproducible experiments, com
 
 My hands-on security work is supported by a multi-network home laboratory built with **Oracle VirtualBox**, combining Linux systems, deliberately vulnerable hosts and a Windows Active Directory domain. The environment enables controlled security testing, protocol analysis and repeatable investigations across distinct network segments.
 
-![Home Cybersecurity Lab — Complete Architecture](./Home-Security-Lab.webp)
+![Home Cybersecurity Lab — Complete Architecture](./Home-Security-Lab.png)
 
 *Lab topology: virtual machines, network segments, network-adapter assignments and example IP addressing.*
 
