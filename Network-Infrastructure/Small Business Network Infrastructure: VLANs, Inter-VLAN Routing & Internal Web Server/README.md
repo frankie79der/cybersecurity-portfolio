@@ -13,7 +13,7 @@ The network is logically separated into an OFFICE VLAN and a SERVER VLAN. A sing
 
 The final tests demonstrate that an office computer can reach its default gateway, communicate with the server across VLANs, and load the internal HTTP website. Both office workstations successfully accessed the server through their browsers.
 
-![Small business network topology](screenshots/x-001.webp)
+![Small business network topology](screenshots/x-001.png)
 
 ## Objectives
 
@@ -63,7 +63,7 @@ show vlan brief
 
 Both VLANs appeared as `active`. Immediately after creation, access ports were still in the default VLAN 1.
 
-[Evidence — VLAN creation and initial state](screenshots/001-switch-config.webp)
+[Evidence — VLAN creation and initial state](screenshots/001-switch-config.png)
 
 ### 2. Assign switch access ports
 
@@ -88,7 +88,7 @@ VLAN 10  OFFICE   Fa0/1, Fa0/2
 VLAN 20  SERVER   Fa0/3
 ```
 
-**Evidence:** [OFFICE port assignment](screenshots/002-switch-vlan10-config.webp) · [SERVER port assignment](screenshots/003-switch-vlan20-config.webp)
+**Evidence:** [OFFICE port assignment](screenshots/002-switch-vlan10-config.png) · [SERVER port assignment](screenshots/003-switch-vlan20-config.png)
 
 ### 3. Enable the router interface and configure the trunk
 
@@ -118,7 +118,7 @@ show interfaces trunk
 
 The trunk verification returned `802.1q`, `trunking`, and VLANs `10,20` as allowed, active, and forwarding.
 
-**Evidence:** [Router physical interface enabled](screenshots/004-router-confirm.webp) · [Operational trunk verification](screenshots/004-switch-verify-connections.webp)
+**Evidence:** [Router physical interface enabled](screenshots/004-router-confirm.png) · [Operational trunk verification](screenshots/004-switch-verify-connections.png)
 
 ### 4. Configure Router-on-a-Stick
 
@@ -140,13 +140,13 @@ show ip interface brief
 
 Both subinterfaces were confirmed **up/up** in the lab's CLI output. They provide the default gateways for their respective VLANs.
 
-[Evidence — Gi0/0.10 subinterface configuration](screenshots/006-router-confirm.webp)
+[Evidence — Gi0/0.10 subinterface configuration](screenshots/006-router-confirm.png)
 
 ### 5. Configure the office PCs and internal server
 
 All three endpoints were configured with static IP addresses and the gateways in the addressing table above using **Desktop → IP Configuration**.
 
-**Evidence:** [PC0 IPv4 settings](screenshots/007-pcs-config.webp) · [Server0 IPv4 settings](screenshots/008-server-config.webp)
+**Evidence:** [PC0 IPv4 settings](screenshots/007-pcs-config.png) · [Server0 IPv4 settings](screenshots/008-server-config.png)
 
 ## Validation and Results
 
@@ -162,7 +162,7 @@ ping 192.168.10.1
 
 This verifies successful ICMP reachability from PC0 in VLAN 10 to Router0's `Gi0/0.10` address.
 
-![PC0 ping to VLAN 10 default gateway](screenshots/009-pc0-ping.webp)
+![PC0 ping to VLAN 10 default gateway](screenshots/009-pc0-ping.png)
 
 ### Test 2 — PC0 reaches Server0 across VLANs
 
@@ -176,7 +176,7 @@ ping 192.168.20.10
 
 The successful replies confirm working **inter-VLAN IP connectivity**. The initial timeout may have been related to address resolution, but this was not independently captured or confirmed.
 
-![Inter-VLAN ping from PC0 to Server0](screenshots/010-pc0-ping.webp)
+![Inter-VLAN ping from PC0 to Server0](screenshots/010-pc0-ping.png)
 
 ### Test 3 — HTTP access from both office PCs
 
@@ -190,11 +190,11 @@ http://192.168.20.10
 
 **Observed:** The default web page loaded successfully from **PC0** and **PC1**, demonstrating that HTTP application traffic can traverse the VLAN 10 → Router0 → VLAN 20 path.
 
-**Evidence:** [PC0 HTTP access](<screenshots/011-pc0-server(1).webp>) · [PC1 HTTP access](screenshots/011-pc1-server.webp)
+**Evidence:** [PC0 HTTP access](<screenshots/011-pc0-server(1).png>) · [PC1 HTTP access](screenshots/011-pc1-server.png)
 
-![Inter-VLAN HTTP traffic flow](screenshots/x-003.webp)
+![Inter-VLAN HTTP traffic flow](screenshots/x-003.png)
 
-[View simplified HTTP service flow](screenshots/x-002.webp)
+[View simplified HTTP service flow](screenshots/x-002.png)
 
 ## Key Technical Takeaways
 
@@ -208,21 +208,21 @@ http://192.168.20.10
 
 | File | Evidence |
 |---|---|
-| [001-switch-config.webp](screenshots/001-switch-config.webp) | Creation of OFFICE and SERVER VLANs |
-| [002-switch-vlan10-config.webp](screenshots/002-switch-vlan10-config.webp) | Assignment of PC-facing switch ports to VLAN 10 |
-| [003-switch-vlan20-config.webp](screenshots/003-switch-vlan20-config.webp) | Assignment of the server-facing port to VLAN 20 |
-| [004-router-confirm.webp](screenshots/004-router-confirm.webp) | Router physical interface enabled and verified |
-| [004-switch-verify-connections.webp](screenshots/004-switch-verify-connections.webp) | Switch 802.1Q trunk status |
-| [006-router-confirm.webp](screenshots/006-router-confirm.webp) | Router VLAN 10 subinterface creation |
-| [007-pcs-config.webp](screenshots/007-pcs-config.webp) | PC0 IP address and default gateway |
-| [008-server-config.webp](screenshots/008-server-config.webp) | Server IP address and default gateway |
-| [009-pc0-ping.webp](screenshots/009-pc0-ping.webp) | Successful PC0 → default gateway ping |
-| [010-pc0-ping.webp](screenshots/010-pc0-ping.webp) | PC0 → Server0 inter-VLAN ping |
-| [011-pc0-server(1).webp](<screenshots/011-pc0-server(1).webp>) | Successful HTTP access from PC0 |
-| [011-pc1-server.webp](screenshots/011-pc1-server.webp) | Successful HTTP access from PC1 |
-| [x-001.webp](screenshots/x-001.webp) | Overall business network topology |
-| [x-002.webp](screenshots/x-002.webp) | HTTP service flow diagram |
-| [x-003.webp](screenshots/x-003.webp) | HTTP communication path with IPv4 addresses |
+| [001-switch-config.webp](screenshots/001-switch-config.png) | Creation of OFFICE and SERVER VLANs |
+| [002-switch-vlan10-config.webp](screenshots/002-switch-vlan10-config.png) | Assignment of PC-facing switch ports to VLAN 10 |
+| [003-switch-vlan20-config.webp](screenshots/003-switch-vlan20-config.png) | Assignment of the server-facing port to VLAN 20 |
+| [004-router-confirm.webp](screenshots/004-router-confirm.png) | Router physical interface enabled and verified |
+| [004-switch-verify-connections.webp](screenshots/004-switch-verify-connections.png) | Switch 802.1Q trunk status |
+| [006-router-confirm.webp](screenshots/006-router-confirm.png) | Router VLAN 10 subinterface creation |
+| [007-pcs-config.webp](screenshots/007-pcs-config.png) | PC0 IP address and default gateway |
+| [008-server-config.webp](screenshots/008-server-config.png) | Server IP address and default gateway |
+| [009-pc0-ping.webp](screenshots/009-pc0-ping.png) | Successful PC0 → default gateway ping |
+| [010-pc0-ping.webp](screenshots/010-pc0-ping.png) | PC0 → Server0 inter-VLAN ping |
+| [011-pc0-server(1).webp](<screenshots/011-pc0-server(1).png>) | Successful HTTP access from PC0 |
+| [011-pc1-server.webp](screenshots/011-pc1-server.png) | Successful HTTP access from PC1 |
+| [x-001.webp](screenshots/x-001.png) | Overall business network topology |
+| [x-002.webp](screenshots/x-002.png) | HTTP service flow diagram |
+| [x-003.webp](screenshots/x-003.png) | HTTP communication path with IPv4 addresses |
 
 ## Project Files
 
